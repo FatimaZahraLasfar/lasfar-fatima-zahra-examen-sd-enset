@@ -1,0 +1,9 @@
+services:
+  axonserver:
+    image: axoniq/axonserver:latest
+    container_name: axonserver
+    ports:
+      - "8024:8024"   # dashboard
+      - "8124:8124"   # gRPC
+    environment:
+      - AXONIQ_AXONSERVER_STANDALONE=true
