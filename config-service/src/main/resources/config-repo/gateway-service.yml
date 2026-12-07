@@ -1,0 +1,24 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"   # React
+              - "http://localhost:4200"   # Angular
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: beneficiary-service
+          uri: lb://BENEFICIARY-SERVICE
+          predicates:
+            - Path=/api/beneficiaries/**
+        - id: transfer-service
+          uri: lb://TRANSFER-SERVICE
+          predicates:
+            - Path=/api/transfers/**
+        - id: chat-bot-service
+          uri: lb://CHAT-BOT-SERVICE
+          predicates:
+            - Path=/api/chat/**
